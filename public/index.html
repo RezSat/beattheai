@@ -10,7 +10,7 @@
  function observe(action,band){if(context>=0){correct+=Number(prediction===action);samples++;loss-=Math.log(probs[action]);counts[context*K+action]++;seen=Math.min(1e9,seen+1);if(seen%128===0)for(let i=0;i<counts.length;i++)counts[i]*=.97}previous=action;context=band*K+previous;let sum=K;for(let i=0;i<K;i++)sum+=counts[context*K+i];prediction=0;for(let i=0;i<K;i++){probs[i]=(counts[context*K+i]+1)/sum;if(probs[i]>probs[prediction])prediction=i}confidence=probs[prediction]}
  const actor=x=>({x,y:floor,vx:0,vy:0,face:x<240?1:-1,hp:100,energy:100,ground:true,jumpLock:false,attack:0,cool:0,dash:0,dashLock:false,guard:false,flash:0,stun:0,hit:false});
  const p=actor(86),a=actor(394),events=[];
- let tick=0,result="",time=60,policy={x:0},observed=6,delayed={x:p.x,y:p.y,attack:0,guard:false},next={...delayed};
+ let tick=0,result="",time=60,policy={x:0},observed=6,delayed={x:p.x,y:p.y,attack:0,guard:false,action:6,band:2},next={...delayed};
  const save=()=>({v:2,seen,counts:Array.from(counts)});
  function resetMemory(){counts.fill(0);probs.fill(1/K);seen=0;context=-1;previous=prediction=6;confidence=1/K;correct=samples=loss=0}
  function move(f,i,owner){
@@ -43,10 +43,9 @@
  events.push({kind:guarded?"block":"hit",owner:1-owner,x:o.x,y:o.y-9})}
  function step(input={}){
   if(result)return;events.length=0;tick++;time=Math.max(0,60-tick/60);
-  if(input.attack)observed=3;else if(input.dash&&observed!==3)observed=4;else if(input.jump&&observed!==3&&observed!==4)observed=2;else if(input.guard&&observed===6)observed=5;
   if(tick%12===0){
-   const dx=p.x-a.x,dist=Math.abs(dx);const act=observed!==6?observed:!input.x?6:Math.sign(input.x)===Math.sign(-dx)?0:1;
-   observe(act,dist<42?0:dist<110?1:2);observed=6;
+   const dx=p.x-a.x,dist=Math.abs(dx);const act=observed!==6?observed:Math.abs(p.vx)<.2?6:Math.sign(p.vx)===Math.sign(-dx)?0:1;
+   observe(delayed.action,delayed.band);observed=6;
    const d=delayed.x-a.x,dir=Math.sign(d)||a.face,dy=delayed.y-a.y,near=Math.abs(d)<36&&Math.abs(dy)<24,anticipate=confidence>.3&&random()<.8;
    const guard=near&&(delayed.attack>0||anticipate&&prediction===3)&&random()<.76;
    const retreat=near&&anticipate&&prediction===4&&random()<.5;
@@ -55,9 +54,11 @@
    const dash=!guard&&Math.abs(d)>65&&Math.abs(d)<150&&anticipate&&prediction===1&&random()<.55;
    policy={x:guard?dir:retreat?-dir:Math.abs(d)>22?dir:attack?dir:0,jump,attack,dash,guard};
    if(a.ground&&a.y<floor&&dy>25)policy.x=a.x<240?-1:1;
-   delayed=next;next={x:p.x,y:p.y,attack:p.attack,guard:p.guard};
+   delayed=next;next={x:p.x,y:p.y,attack:p.attack,guard:p.guard,action:act,band:dist<42?0:dist<110?1:2};
   }
   move(p,input,0);move(a,policy,1);
+  // Learn only from actions the player actually performed, not their held controls.
+  if(p.attack===20)observed=3;else if(p.dash===10&&observed!==3)observed=4;else if(p.vy< -6.9&&observed!==3&&observed!==4)observed=2;else if(p.guard&&observed===6)observed=5;
   if(Math.abs(p.y-a.y)<13&&Math.abs(p.x-a.x)<15){const dir=Math.sign(a.x-p.x)||1,over=(15-Math.abs(a.x-p.x))/2;p.x=clamp(p.x-dir*over,11,W-11);a.x=clamp(a.x+dir*over,11,W-11)}
   strike(p,a,0);strike(a,p,1);
   if(p.hp<=0||a.hp<=0||time<=0)result=p.hp===a.hp?"DRAW":p.hp>a.hp?"VICTORY":"DEFEAT";
