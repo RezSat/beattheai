@@ -1,45 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a151a"><title>Beat the AI — The Drowned Sector</title><link rel="icon" href="data:,"><style>
-:root{color-scheme:dark;--ink:#d9ddc5;--muted:#899e93;--gold:#e0bd86;--teal:#8db8ad}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070f13;color:var(--ink);font-family:ui-monospace,Consolas,monospace}body{display:grid;place-items:center}#game{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;isolation:isolate;background:#111f24}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;touch-action:none}button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:8px 10px;letter-spacing:.1em}button:hover{color:var(--gold)}button:focus-visible{outline:1px dashed var(--gold);outline-offset:3px}[hidden]{display:none!important}#screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7.2%;background:linear-gradient(90deg,#081116ec,#081116bb 38%,#08111618 78%)}.kicker{font-size:clamp(8px,1.05vw,13px);letter-spacing:.3em;color:#92ad9b;margin:0 0 2.2vh}h1{font-family:Georgia,serif;font-size:clamp(28px,7.7vw,118px);line-height:.76;letter-spacing:-.07em;font-weight:400;margin:0;color:#e4e3c9;text-shadow:2px 2px #111d20}h1 span{display:block;color:#c9aa78;margin-left:.5em}#subtitle{font-size:clamp(9px,1.25vw,16px);color:#b5c4af;max-width:35em;margin:2.5vh 0 2vh;line-height:1.4}#play{font-size:clamp(10px,1.3vw,17px);color:#e4cda2;padding:9px 0;letter-spacing:.22em;border-bottom:1px solid #b99a6b}#play:before{content:"▸ ";color:#d5b47d}#back{font-size:11px;color:#9ba99b}#options{display:flex;flex-wrap:wrap;gap:3px;margin-top:2vh}#options button{font-size:clamp(7px,.85vw,11px);padding:5px 8px 5px 0;color:#91a498}#options button:hover{color:#e0bd86}#memory,.hint{font-size:clamp(7px,.8vw,10px);color:#82988e;letter-spacing:.06em;margin:6px 0 0}.hint{line-height:1.4}.credit{position:absolute;right:3%;bottom:4%;font-size:clamp(7px,.8vw,10px);color:#a6b2a1;letter-spacing:.2em;text-align:right}#hud{position:absolute;top:4%;left:5%;right:5%;display:grid;grid-template-columns:1fr 70px 1fr;gap:5%;pointer-events:none}.label{display:flex;justify-content:space-between;font-size:clamp(8px,1.1vw,14px);letter-spacing:.18em;color:var(--gold);margin-bottom:4px}.enemy .label{color:var(--teal);justify-content:flex-end}.hp,.st{background:#0e1b20b0;border:1px solid #52665b;height:7px}.st{height:4px;margin-top:3px;border:0}.hp i,.st i{display:block;width:100%;height:100%;background:var(--gold)}.st i{opacity:.55}.enemy i{background:var(--teal);margin-left:auto}.timer{text-align:center;color:#d0d9c3;font-size:clamp(12px,2.8vw,32px);line-height:1}.timer small{display:block;font-size:clamp(6px,.7vw,9px);letter-spacing:.08em;margin-top:5px}#intel{text-align:right;color:#92aaa0;font-size:clamp(7px,.8vw,10px);margin-top:5px}#pause{position:absolute;right:3%;bottom:3%;color:#8da197;font-size:clamp(8px,.9vw,12px)}#diag{position:absolute;left:3%;bottom:3%;font-size:clamp(7px,.85vw,11px);color:#b6c3a7;background:#0a1519c0;padding:5px;pointer-events:none}#touch{display:none;position:absolute;inset:auto 3% 3%;justify-content:space-between;pointer-events:none;gap:10px}#touch button{pointer-events:auto;touch-action:none;border:1px solid #829b8490;background:#09171a99;color:#d7dfc3;min-width:42px;height:44px;padding:3px;font-size:12px}#touch .held{background:#759b8460}#touch .cluster{display:flex;gap:5px;align-items:flex-end}@media(pointer:coarse){#touch.live{display:flex}#pause{bottom:23%}.hint{display:none}}@media(max-width:600px) and (orientation:portrait){#game{width:100vw;height:56.25vw;overflow:visible}#touch{bottom:-66px;left:2%;right:2%}#screen{padding:5%;overflow:hidden}.kicker{margin-bottom:8px}#subtitle{margin:8px 0 4px}#play{padding:4px 0}#options{margin-top:4px}#memory{display:none}.credit{display:none}#touch button{min-width:35px;height:46px;font-size:10px}#pause{bottom:3%}#hud{grid-template-columns:1fr 40px 1fr;gap:3%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head><body><main id="game"><canvas id="world" width="480" height="270" tabindex="0" aria-label="Side-view pixel combat arena. Move A D, jump Space, attack J, dash K, guard L."></canvas><div id="hud" hidden><div><div class="label">HUMAN</div><div class="hp"><i id="php"></i></div><div class="st"><i id="pst"></i></div></div><div class="timer"><span id="clock">60</span><small id="round">ENCOUNTER 01</small></div><div class="enemy"><div class="label">NEXUS</div><div class="hp"><i id="ahp"></i></div><div class="st"><i id="ast"></i></div><div id="intel">OBSERVING</div></div></div><button id="pause" hidden>Ⅱ</button><div id="diag" hidden></div><div id="screen"><p class="kicker" id="kicker">REZSAT / FIELD RECORD 02</p><h1 id="title">BEAT<span>THE AI</span></h1><p id="subtitle">Beneath the rain, something learns.</p><div><button id="play">DESCEND</button><button id="back" hidden>LEAVE</button></div><div id="options"><button id="sound">SOUND ON</button><button id="quality">FX FULL</button><button id="diagButton">DIAGNOSTICS</button><button id="reset">ERASE MEMORY</button></div><p id="memory"></p><p class="hint">A D move · SPACE jump · J strike · K dash · L guard · ESC pause</p><div class="credit">THE DROWNED SECTOR<br>v0.0.2 / REZSAT</div></div><div id="touch"><div class="cluster"><button data-key="left" aria-label="Move left">◀</button><button data-key="right" aria-label="Move right">▶</button><button data-key="jump" aria-label="Jump">↑</button></div><div class="cluster"><button data-key="guard">GUARD</button><button data-key="dash">DASH</button><button data-key="attack">HIT</button></div></div></main><script id="engine">function createEngine(seed=1,saved=null){
+:root{color-scheme:dark;--ink:#d9ddc5;--muted:#899e93;--gold:#e0bd86;--teal:#8db8ad}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070f13;color:var(--ink);font-family:ui-monospace,Consolas,monospace}body{display:grid;place-items:center}#game{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;isolation:isolate;background:#111f24}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;touch-action:none}button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:8px 10px;letter-spacing:.1em}button:hover{color:var(--gold)}button:focus-visible{outline:1px dashed var(--gold);outline-offset:3px}[hidden]{display:none!important}#screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7.2%;background:linear-gradient(90deg,#081116ec,#081116bb 38%,#08111618 78%)}.kicker{font-size:clamp(8px,1.05vw,13px);letter-spacing:.3em;color:#92ad9b;margin:0 0 2.2vh}h1{font-family:Georgia,serif;font-size:clamp(28px,7.7vw,118px);line-height:.76;letter-spacing:-.07em;font-weight:400;margin:0;color:#e4e3c9;text-shadow:2px 2px #111d20}h1 span{display:block;color:#c9aa78;margin-left:.5em}#subtitle{font-size:clamp(9px,1.25vw,16px);color:#b5c4af;max-width:35em;margin:2.5vh 0 2vh;line-height:1.4}#play{font-size:clamp(10px,1.3vw,17px);color:#e4cda2;padding:9px 0;letter-spacing:.22em;border-bottom:1px solid #b99a6b}#play:before{content:"▸ ";color:#d5b47d}#back{font-size:11px;color:#9ba99b}#options{display:flex;flex-wrap:wrap;gap:3px;margin-top:2vh}#options button{font-size:clamp(7px,.85vw,11px);padding:5px 8px 5px 0;color:#91a498}#options button:hover{color:#e0bd86}#memory,.hint{font-size:clamp(7px,.8vw,10px);color:#82988e;letter-spacing:.06em;margin:6px 0 0}.hint{line-height:1.4}.credit{position:absolute;right:3%;bottom:4%;font-size:clamp(7px,.8vw,10px);color:#a6b2a1;letter-spacing:.2em;text-align:right}#hud{position:absolute;top:4%;left:5%;right:5%;display:grid;grid-template-columns:1fr 70px 1fr;gap:5%;pointer-events:none}.label{display:flex;justify-content:space-between;font-size:clamp(8px,1.1vw,14px);letter-spacing:.18em;color:var(--gold);margin-bottom:4px}.enemy .label{color:var(--teal);justify-content:flex-end}.hp,.st{background:#0e1b20b0;border:1px solid #52665b;height:7px}.st{height:4px;margin-top:3px;border:0}.hp i,.st i{display:block;width:100%;height:100%;background:var(--gold)}.st i{opacity:.55}.enemy i{background:var(--teal);margin-left:auto}.timer{text-align:center;color:#d0d9c3;font-size:clamp(12px,2.8vw,32px);line-height:1}.timer small{display:block;font-size:clamp(6px,.7vw,9px);letter-spacing:.08em;margin-top:5px}#intel{text-align:right;color:#92aaa0;font-size:clamp(7px,.8vw,10px);margin-top:5px}#pause{position:absolute;right:3%;bottom:3%;color:#8da197;font-size:clamp(8px,.9vw,12px)}#diag{position:absolute;left:3%;bottom:3%;font-size:clamp(7px,.85vw,11px);color:#b6c3a7;background:#0a1519c0;padding:5px;pointer-events:none}#touch{display:none;position:absolute;inset:auto 3% 3%;justify-content:space-between;pointer-events:none;gap:10px}#touch button{pointer-events:auto;touch-action:none;border:1px solid #829b8490;background:#09171a99;color:#d7dfc3;min-width:42px;height:44px;padding:3px;font-size:12px}#touch .held{background:#759b8460}#touch .cluster{display:flex;gap:3px;align-items:flex-end}@media(pointer:coarse){#touch.live{display:flex}#pause{bottom:23%}.hint{display:none}}@media(max-width:600px) and (orientation:portrait){#game{width:100vw;height:56.25vw;overflow:visible}#touch{bottom:-66px;left:2%;right:2%}#screen{padding:5%;overflow:hidden}.kicker{margin-bottom:8px}#subtitle{margin:8px 0 4px}#play{padding:4px 0}#options{margin-top:4px}#memory{display:none}.credit{display:none}#touch button{min-width:29px;height:46px;font-size:10px}#pause{bottom:3%}#hud{grid-template-columns:1fr 40px 1fr;gap:3%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main id="game"><canvas id="world" width="480" height="270" tabindex="0" aria-label="Side-view pixel combat arena. A/D move, Space jump, S drop, Shift dash, J or left click strike, L or right click guard."></canvas><div id="hud" hidden><div><div class="label">HUMAN</div><div class="hp"><i id="php"></i></div><div class="st"><i id="pst"></i></div></div><div class="timer"><span id="clock">60</span><small id="round">ENCOUNTER 01</small></div><div class="enemy"><div class="label">NEXUS</div><div class="hp"><i id="ahp"></i></div><div class="st"><i id="ast"></i></div><div id="intel">OBSERVING</div></div></div><button id="pause" hidden>Ⅱ</button><div id="diag" hidden></div><div id="screen"><p class="kicker" id="kicker">REZSAT / FIELD RECORD 02</p><h1 id="title">BEAT<span>THE AI</span></h1><p id="subtitle">Beneath the rain, something learns.</p><div><button id="play">DESCEND</button><button id="back" hidden>LEAVE</button></div><div id="options"><button id="sound">SOUND ON</button><button id="quality">FX FULL</button><button id="diagButton">DIAGNOSTICS</button><button id="reset">ERASE MEMORY</button></div><p id="memory"></p><p class="hint">A/D move · SPACE jump · S drop · SHIFT dash · LMB/J strike · RMB/L guard</p><div class="credit">THE DROWNED SECTOR<br>v0.0.3 / REZSAT</div></div><div id="touch"><div class="cluster"><button data-key="left" aria-label="Move left">◀</button><button data-key="right" aria-label="Move right">▶</button><button data-key="jump" aria-label="Jump">↑</button><button data-key="drop" aria-label="Drop through platform">↓</button></div><div class="cluster"><button data-key="guard">GUARD</button><button data-key="dash">DASH</button><button data-key="attack">HIT</button></div></div></main><script id="engine">function createEngine(seed=1,saved=null){
  const W=480,H=270, floor=230, platforms=[{x:35,y:188,w:102},{x:192,y:165,w:96},{x:343,y:188,w:102}], K=7, actions=["approach","retreat","jump","strike","dash","guard","idle"];
  let rng=seed>>>0||1;const random=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return (rng>>>0)/4294967296};
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),counts=new Float32Array(3*K*K),probs=new Float32Array(K);
  let seen=0,previous=6,context=-1,prediction=6,confidence=1/K,correct=0,samples=0,loss=0;
  if(saved&&saved.v===2&&Array.isArray(saved.counts)&&saved.counts.length===counts.length&&saved.counts.every(n=>Number.isFinite(n)&&n>=0&&n<=1e6)&&Number.isSafeInteger(saved.seen)&&saved.seen>=0&&saved.seen<=1e9){counts.set(saved.counts);seen=saved.seen}
  function observe(action,band){if(context>=0){correct+=Number(prediction===action);samples++;loss-=Math.log(probs[action]);counts[context*K+action]++;seen=Math.min(1e9,seen+1);if(seen%128===0)for(let i=0;i<counts.length;i++)counts[i]*=.97}previous=action;context=band*K+previous;let sum=K;for(let i=0;i<K;i++)sum+=counts[context*K+i];prediction=0;for(let i=0;i<K;i++){probs[i]=(counts[context*K+i]+1)/sum;if(probs[i]>probs[prediction])prediction=i}confidence=probs[prediction]}
- const actor=x=>({x,y:floor,vx:0,vy:0,face:x<240?1:-1,hp:100,energy:100,ground:true,jumpLock:false,attack:0,cool:0,dash:0,dashLock:false,guard:false,flash:0,stun:0,hit:false});
+ const actor=x=>({x,y:floor,vx:0,vy:0,face:x<240?1:-1,hp:100,energy:100,ground:true,jumpLock:false,jumpBuffer:0,coyote:6,drop:0,dropLock:false,attackBuffer:0,attack:0,cool:0,dash:0,dashLock:false,dashBuffer:0,guard:false,flash:0,stun:0,hit:false});
  const p=actor(86),a=actor(394),events=[];
  let tick=0,result="",time=60,policy={x:0},observed=6,delayed={x:p.x,y:p.y,attack:0,guard:false,action:6,band:2},next={...delayed};
  const save=()=>({v:2,seen,counts:Array.from(counts)});
  function resetMemory(){counts.fill(0);probs.fill(1/K);seen=0;context=-1;previous=prediction=6;confidence=1/K;correct=samples=loss=0}
  function move(f,i,owner){
   f.cool=Math.max(0,f.cool-1);f.flash=Math.max(0,f.flash-1);f.stun=Math.max(0,f.stun-1);
-  f.attack=Math.max(0,f.attack-1);f.dash=Math.max(0,f.dash-1);f.energy=Math.min(100,f.energy+.46);
-  let x=Math.sign(i.x||0); if(x&&f.attack===0&&f.dash===0)f.face=x;
+  f.attack=Math.max(0,f.attack-1);f.dash=Math.max(0,f.dash-1);f.energy=Math.min(100,f.energy+.66);
+  f.coyote=f.ground?6:Math.max(0,f.coyote-1);f.drop=Math.max(0,f.drop-1);
+  f.jumpBuffer=i.jump&&!f.jumpLock?8:Math.max(0,f.jumpBuffer-1);
+  f.dashBuffer=i.dash&&!f.dashLock?8:Math.max(0,f.dashBuffer-1);
+  f.attackBuffer=i.attack?8:Math.max(0,f.attackBuffer-1);
+  const drop=!!i.drop&&!f.dropLock;f.dropLock=!!i.drop;
+  if(drop&&f.ground&&f.y<floor){f.drop=12;f.ground=false;f.coyote=0;f.y+=1;f.vy=1;f.jumpBuffer=0}
+  let x=Math.sign(i.x||0);
+  if(x&&!f.dash&&(!f.attack||f.attack<=7))f.face=x;
   f.guard=!!i.guard&&f.energy>5&&!f.attack&&!f.dash&&!f.stun;
-  if(f.guard)f.energy=Math.max(0,f.energy-.7);
-  if(i.jump&&!f.jumpLock&&f.ground&&!f.stun&&!f.guard){f.vy=-7.3;f.ground=false;events.push({kind:"jump",owner,x:f.x,y:f.y})}
+  if(f.guard)f.energy=Math.max(0,f.energy-.6);
+  if(f.jumpBuffer&&f.coyote&&!f.stun&&!f.guard&&!f.dash){
+   f.vy=-8.8;f.ground=false;f.coyote=0;f.jumpBuffer=0;
+   events.push({kind:"jump",owner,x:f.x,y:f.y});
+  }
+  // Release early for a short hop; hold for full platform height.
+  if(!i.jump&&f.jumpLock&&f.vy< -3.5)f.vy=-3.5;
   f.jumpLock=!!i.jump;
-  if(i.dash&&!f.dashLock&&!f.dash&&!f.attack&&!f.guard&&!f.stun&&f.energy>=28){f.dash=10;f.energy-=28;f.face=x||f.face;events.push({kind:"dash",owner,x:f.x,y:f.y-7})}
+  if(f.dashBuffer&&!f.dash&&f.attack<=8&&!f.stun&&f.energy>=23){
+   f.dash=10;f.energy-=23;f.attack=0;f.guard=false;f.face=x||f.face;f.dashBuffer=0;f.vy=0;
+   events.push({kind:"dash",owner,x:f.x,y:f.y-7});
+  }
   f.dashLock=!!i.dash;
-  if(i.attack&&!f.cool&&!f.dash&&!f.guard&&!f.stun&&f.energy>=14){f.attack=20;f.cool=32;f.energy-=14;f.hit=false;events.push({kind:"swing",owner,x:f.x,y:f.y-10})}
-  let speed=f.guard?.55:f.attack?1:1.95;
+  if(f.attackBuffer&&!f.cool&&!f.dash&&!f.guard&&!f.stun&&f.energy>=12){
+   f.face=Math.sign(i.aim||x)||f.face;f.attack=17;f.cool=25;f.energy-=12;f.hit=false;f.attackBuffer=0;
+   events.push({kind:"swing",owner,x:f.x,y:f.y-10});
+  }
+  const speed=f.guard?1.15:f.attack?2.05:2.75;
   if(f.stun)x=0;
-  f.vx=f.dash?f.face*5.4:f.vx+(x*speed-f.vx)*(f.ground?.28:.16);
-  if(Math.abs(f.vx)<.015)f.vx=0;
+  const accel=x?(f.ground?.82:.58):(f.ground?.85:.48);
+  if(f.dash)f.vx=f.face*6;
+  else if(!f.stun)f.vx+=Math.max(-accel,Math.min(accel,x*speed-f.vx));
+  else f.vx*=.83;
   f.x=clamp(f.x+f.vx,11,W-11);
   const oldY=f.y,wasGround=f.ground;
-  f.vy=f.dash?Math.min(f.vy,.15):Math.min(8,f.vy+.38);
+  f.vy=f.dash?0:Math.min(9,f.vy+(f.vy<0?.43:.55));
   f.y+=f.vy;f.ground=false;
   if(f.vy>=0){
    let surface=floor;
-   for(const pl of platforms)if(f.x+5>pl.x&&f.x-5<pl.x+pl.w&&oldY<=pl.y+.01&&f.y>=pl.y)surface=Math.min(surface,pl.y);
+   if(!f.drop)for(const pl of platforms)if(f.x+5>pl.x&&f.x-5<pl.x+pl.w&&oldY<=pl.y+.01&&f.y>=pl.y)surface=Math.min(surface,pl.y);
    if(f.y>=surface){f.y=surface;f.vy=0;f.ground=true;if(!wasGround)events.push({kind:"land",owner,x:f.x,y:f.y})}
   }
  }
- function strike(f,o,owner){if(f.attack!==11||f.hit)return;f.hit=true;const dx=o.x-f.x;if(dx*f.face< -3||Math.abs(dx)>35||Math.abs(o.y-f.y)>23||o.dash)return;
- const guarded=o.guard&&o.energy>=10&&o.face*dx<=0;o.hp=Math.max(0,o.hp-(guarded?4:17));o.flash=8;o.stun=guarded?2:7;o.energy=Math.max(0,o.energy-(guarded?10:0));o.vx=f.face*(guarded?1.2:3.3);
+ function strike(f,o,owner){if(f.attack>11||f.attack<8||f.hit)return;const dx=o.x-f.x;if(dx*f.face< -4||Math.abs(dx)>36||Math.abs(o.y-f.y)>25||o.dash)return;f.hit=true;
+ const guarded=o.guard&&o.energy>=10&&o.face*dx<=0;o.hp=Math.max(0,o.hp-(guarded?4:17));o.flash=8;o.stun=guarded?1:5;o.energy=Math.max(0,o.energy-(guarded?10:0));o.vx=f.face*(guarded?1.2:3.3);
  events.push({kind:guarded?"block":"hit",owner:1-owner,x:o.x,y:o.y-9})}
  function step(input={}){
   if(result)return;events.length=0;tick++;time=Math.max(0,60-tick/60);
@@ -52,14 +72,13 @@
    const attack=near&&!guard&&!retreat&&(!delayed.guard||random()<.3)&&random()<.84;
    const jump=dy< -18||Math.abs(d)>95&&anticipate&&prediction===2;
    const dash=!guard&&Math.abs(d)>65&&Math.abs(d)<150&&anticipate&&prediction===1&&random()<.55;
-   policy={x:guard?dir:retreat?-dir:Math.abs(d)>22?dir:attack?dir:0,jump,attack,dash,guard};
-   if(a.ground&&a.y<floor&&dy>25)policy.x=a.x<240?-1:1;
+   policy={x:guard?dir:retreat?-dir:Math.abs(d)>22?dir:attack?dir:0,jump:jump&&(!a.jumpLock||!a.ground),attack,dash:dash&&!a.dashLock,guard,drop:a.ground&&a.y<floor&&dy>25&&!a.dropLock};
    delayed=next;next={x:p.x,y:p.y,attack:p.attack,guard:p.guard,action:act,band:dist<42?0:dist<110?1:2};
   }
   move(p,input,0);move(a,policy,1);
   // Learn only from actions the player actually performed, not their held controls.
-  if(p.attack===20)observed=3;else if(p.dash===10&&observed!==3)observed=4;else if(p.vy< -6.9&&observed!==3&&observed!==4)observed=2;else if(p.guard&&observed===6)observed=5;
-  if(Math.abs(p.y-a.y)<13&&Math.abs(p.x-a.x)<15){const dir=Math.sign(a.x-p.x)||1,over=(15-Math.abs(a.x-p.x))/2;p.x=clamp(p.x-dir*over,11,W-11);a.x=clamp(a.x+dir*over,11,W-11)}
+  for(const e of events)if(e.owner===0){if(e.kind==="swing")observed=3;else if(e.kind==="dash"&&observed!==3)observed=4;else if(e.kind==="jump"&&observed!==3&&observed!==4)observed=2}if(p.guard&&observed===6)observed=5;
+  if(!p.dash&&!a.dash&&Math.abs(p.y-a.y)<13&&Math.abs(p.x-a.x)<15){const dir=Math.sign(a.x-p.x)||1,over=(15-Math.abs(a.x-p.x))/2;p.x=clamp(p.x-dir*over,11,W-11);a.x=clamp(a.x+dir*over,11,W-11)}
   strike(p,a,0);strike(a,p,1);
   if(p.hp<=0||a.hp<=0||time<=0)result=p.hp===a.hp?"DRAW":p.hp>a.hp?"VICTORY":"DEFEAT";
  }
@@ -67,7 +86,7 @@
 }</script><script>(function boot(){
  const $=id=>document.getElementById(id),canvas=$("world"),c=canvas.getContext("2d",{alpha:false});if(!c){$("title").textContent="Canvas not available";$("play").disabled=true;return}
  const W=480,H=270, key="beattheai.rain.v2", read=()=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
- let game=createEngine(Date.now(),read()), mode="menu",round=0,held=new Set(),touch=new Map(),last=0,acc=0,frame=0,sim=0,renderMs=0,frames=[],hudAt=0,particles=[],shake=0,muted=false,audio=null,diag=false,weather=1,slow=0;
+ let game=createEngine(Date.now(),read()), mode="menu",round=0,held=new Set(),pressed=new Set(),touch=new Map(),mouse=new Set(),aim=0,last=0,acc=0,frame=0,sim=0,renderMs=0,frames=[],hudAt=0,particles=[],shake=0,muted=false,audio=null,diag=false,weather=1,slow=0;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches, colors=["#f4d5a1","#7faea6"], sprites=[],layers=[],rain=[];
  function rnd(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
  const art=rnd(4711);
@@ -115,11 +134,16 @@
  ];
  const palette=[{x:"#26322e",h:"#e2d7af",l:"#9e9d83",e:"#29372f"},{x:"#142a2e",m:"#617e79",s:"#345953",e:"#f4ae69"}];
  for(let j=0;j<2;j++)sprites.push(bitmap(20,15,g=>{for(let y=0;y<masks[j].length;y++)for(let x=0;x<20;x++){let a=masks[j][y][x];if(palette[j][a])rect(g,palette[j][a],x,y,1,1)}}));
- const input=()=>({x:Number(held.has("d")||held.has("arrowright")||[...touch.values()].includes("right"))-Number(held.has("a")||held.has("arrowleft")||[...touch.values()].includes("left")),jump:held.has("w")||held.has("arrowup")||held.has(" ")||[...touch.values()].includes("jump"),attack:held.has("j")||held.has("z")||[...touch.values()].includes("attack"),dash:held.has("k")||held.has("shift")||[...touch.values()].includes("dash"),guard:held.has("l")||held.has("x")||[...touch.values()].includes("guard")});
+ const bindings={a:"left",arrowleft:"left",d:"right",arrowright:"right",w:"jump",arrowup:"jump"," ":"jump",s:"drop",arrowdown:"drop",j:"attack",z:"attack",k:"dash",shift:"dash",l:"guard",x:"guard"};
+ function input(){
+  const active=action=>{if(pressed.has(action)||mouse.has(action))return true;for(const code of held)if(bindings[code]===action)return true;for(const value of touch.values())if(value===action)return true;return false};
+  const out={x:Number(active("right"))-Number(active("left")),jump:active("jump"),drop:active("drop"),attack:active("attack"),dash:active("dash"),guard:active("guard"),aim:mouse.has("attack")||pressed.has("mouseAttack")?aim:0};
+  pressed.clear();return out;
+ }
  function persist(){try{localStorage.setItem(key,JSON.stringify(game.save()));$("memory").textContent=game.stats.seen+" observations · stored locally"}catch{$("memory").textContent="Session memory only"}}
  function unlock(){try{if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(A)audio=new A()}if(audio)audio.resume().catch(()=>{})}catch{}}
  function tone(kind){if(muted||!audio||audio.state!=="running")return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=kind==="hit"?"triangle":"sine";o.frequency.setValueAtTime({hit:100,block:490,swing:260,dash:180,jump:220,land:76}[kind]||150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(kind==="land"?.013:.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.15)}catch{}}
- function setMode(next){mode=next;held.clear();touch.clear();for(const b of document.querySelectorAll("[data-key]"))b.classList.remove("held");acc=0;$("screen").hidden=next==="play";$("hud").hidden=next==="menu";$("touch").classList.toggle("live",next==="play");$("pause").hidden=next!=="play";
+ function setMode(next){mode=next;held.clear();pressed.clear();touch.clear();mouse.clear();for(const b of document.querySelectorAll("[data-key]"))b.classList.remove("held");acc=0;$("screen").hidden=next==="play";$("hud").hidden=next==="menu";$("touch").classList.toggle("live",next==="play");$("pause").hidden=next!=="play";
   if(next==="menu"){$("kicker").textContent="REZSAT / FIELD RECORD 02";$("title").innerHTML="BEAT<span>THE AI</span>";$("subtitle").textContent="Beneath the rain, something learns.";$("play").textContent="DESCEND";$("back").hidden=true}
   if(next==="pause"){$("kicker").textContent="SIGNAL SUSPENDED";$("title").textContent="PAUSED";$("subtitle").textContent="The world waits in the rain.";$("play").textContent="RESUME";$("back").hidden=false}
   if(next==="result"){$("kicker").textContent="ENCOUNTER "+String(round).padStart(2,"0");$("title").textContent=game.result;$("subtitle").textContent=game.stats.samples?"It predicted "+Math.round(game.stats.accuracy*100)+"% of your observed actions. It will remember.":"No completed predictions this round.";$("play").textContent="RETURN TO THE DEPTHS";$("back").hidden=false}
@@ -129,10 +153,25 @@
  $("play").onclick=start;$("back").onclick=()=>{persist();setMode("menu")};$("pause").onclick=()=>{persist();setMode("pause")};
  $("sound").onclick=()=>{muted=!muted;$("sound").textContent=muted?"SOUND OFF":"SOUND ON";if(!muted)unlock()};
  $("reset").onclick=()=>{game.resetMemory();persist();updateHUD()};$("quality").onclick=()=>{weather=weather===1?.35:1;$("quality").textContent=weather===1?"FX FULL":"FX LOW"};$("diagButton").onclick=()=>{diag=!diag;$("diag").hidden=!diag};
- window.addEventListener("keydown",e=>{let k=e.key.toLowerCase();if(k==="escape"){if(mode==="play"){persist();setMode("pause")}else if(mode==="pause")setMode("play");return}if(k==="f2"){e.preventDefault();$("diagButton").click();return}if(mode!=="play"||e.target.matches("button"))return;if(["a","d","w","arrowleft","arrowright","arrowup"," ","j","z","k","shift","l","x"].includes(k)){e.preventDefault();held.add(k)}});window.addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));
- function blur(){if(mode==="play"){persist();setMode("pause")}else{held.clear();touch.clear()}}
+ window.addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(k==="escape"){if(e.repeat)return;if(mode==="play"){persist();setMode("pause")}else if(mode==="pause")setMode("play");return}
+  if(k==="f2"){e.preventDefault();if(!e.repeat)$("diagButton").click();return}
+  if(mode!=="play"||!bindings[k]||e.ctrlKey||e.metaKey||e.altKey)return;
+  e.preventDefault();if(!held.has(k)){held.add(k);pressed.add(bindings[k])}
+ });
+ window.addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));
+ canvas.addEventListener("pointerdown",e=>{
+  if(mode!=="play"||e.pointerType!=="mouse"||![0,2].includes(e.button))return;e.preventDefault();
+  const action=e.button===0?"attack":"guard";mouse.add(action);pressed.add(action);
+  if(e.button===0){const r=canvas.getBoundingClientRect();aim=Math.sign((e.clientX-r.left)*W/r.width-game.p.x);pressed.add("mouseAttack")}
+  canvas.focus();
+ });
+ window.addEventListener("pointerup",e=>{if(e.pointerType==="mouse"){if(e.button===0)mouse.delete("attack");if(e.button===2)mouse.delete("guard")}});
+ canvas.addEventListener("contextmenu",e=>{if(mode==="play")e.preventDefault()});
+ function blur(){if(mode==="play"){persist();setMode("pause")}else{held.clear();pressed.clear();touch.clear();mouse.clear()}}
  window.addEventListener("blur",blur);document.addEventListener("visibilitychange",()=>{if(document.hidden)blur()});
- for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.key);b.classList.add("held")});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,e=>{touch.delete(e.pointerId);if(![...touch.values()].includes(b.dataset.key))b.classList.remove("held")})}
+ for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.key);pressed.add(b.dataset.key);b.classList.add("held")});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,e=>{touch.delete(e.pointerId);if(![...touch.values()].includes(b.dataset.key))b.classList.remove("held")})}
  function effect(e){tone(e.kind);if(e.kind==="hit"&&!reduced)shake=3;let n=e.kind==="hit"?13:e.kind==="land"?5:4;for(let i=0;i<n&&particles.length<100;i++)particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*2.8,vy:-Math.random()*2,t:14+Math.random()*12,col:e.kind==="hit"?colors[e.owner]:e.kind==="block"?"#f1c684":"#829b88"})}
  function drawActor(f,i){
   const x=Math.round(f.x),y=Math.round(f.y),face=f.face;
