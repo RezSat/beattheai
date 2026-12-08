@@ -9,3 +9,7 @@ Tests cover learning, persistence, jump/land, hit and dash behavior, and determi
 ## v0.0.3 — Controls pass
 
 Faster acceleration and braking, stronger air control, variable jump height, six-tick coyote window, eight-tick action buffering, S/Down platform drop, faster attack startup and recovery, dodge recovery cancellation, and left/right mouse attack/guard. Keyboard and touch presses survive between simulation ticks. Both fighters use the same revised mechanics; the existing v2 learning model remains compatible. Tests cover the revised movement and action timing. Browser feel and physical latency require player testing.
+
+## v0.1.0 — ANOMALY
+
+Opening chapter with three connected rooms, lab escape, NEXUS broadcasts, hostile sentinels, local behaviour-based hazard selection, warnings and checkpoint respawns. Retains the existing pixel art renderer and controls. Move right to explore; jump/drop/strike/dash/guard to traverse and evade. The chapter ends at the sealed Black Gate. The kill switch and later regions are not implemented. New campaign uses a separate local memory key. The old duel remains as an engine test mode, not a menu option. Browser visual and physical-device verification remain outstanding.

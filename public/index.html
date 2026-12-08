@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a151a"><title>Beat the AI — The Drowned Sector</title><link rel="icon" href="data:,"><style>
 :root{color-scheme:dark;--ink:#d9ddc5;--muted:#899e93;--gold:#e0bd86;--teal:#8db8ad}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070f13;color:var(--ink);font-family:ui-monospace,Consolas,monospace}body{display:grid;place-items:center}#game{position:relative;width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);overflow:hidden;isolation:isolate;background:#111f24}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;outline:none;touch-action:none}button{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:8px 10px;letter-spacing:.1em}button:hover{color:var(--gold)}button:focus-visible{outline:1px dashed var(--gold);outline-offset:3px}[hidden]{display:none!important}#screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7.2%;background:linear-gradient(90deg,#081116ec,#081116bb 38%,#08111618 78%)}.kicker{font-size:clamp(8px,1.05vw,13px);letter-spacing:.3em;color:#92ad9b;margin:0 0 2.2vh}h1{font-family:Georgia,serif;font-size:clamp(28px,7.7vw,118px);line-height:.76;letter-spacing:-.07em;font-weight:400;margin:0;color:#e4e3c9;text-shadow:2px 2px #111d20}h1 span{display:block;color:#c9aa78;margin-left:.5em}#subtitle{font-size:clamp(9px,1.25vw,16px);color:#b5c4af;max-width:35em;margin:2.5vh 0 2vh;line-height:1.4}#play{font-size:clamp(10px,1.3vw,17px);color:#e4cda2;padding:9px 0;letter-spacing:.22em;border-bottom:1px solid #b99a6b}#play:before{content:"▸ ";color:#d5b47d}#back{font-size:11px;color:#9ba99b}#options{display:flex;flex-wrap:wrap;gap:3px;margin-top:2vh}#options button{font-size:clamp(7px,.85vw,11px);padding:5px 8px 5px 0;color:#91a498}#options button:hover{color:#e0bd86}#memory,.hint{font-size:clamp(7px,.8vw,10px);color:#82988e;letter-spacing:.06em;margin:6px 0 0}.hint{line-height:1.4}.credit{position:absolute;right:3%;bottom:4%;font-size:clamp(7px,.8vw,10px);color:#a6b2a1;letter-spacing:.2em;text-align:right}#hud{position:absolute;top:4%;left:5%;right:5%;display:grid;grid-template-columns:1fr 70px 1fr;gap:5%;pointer-events:none}.label{display:flex;justify-content:space-between;font-size:clamp(8px,1.1vw,14px);letter-spacing:.18em;color:var(--gold);margin-bottom:4px}.enemy .label{color:var(--teal);justify-content:flex-end}.hp,.st{background:#0e1b20b0;border:1px solid #52665b;height:7px}.st{height:4px;margin-top:3px;border:0}.hp i,.st i{display:block;width:100%;height:100%;background:var(--gold)}.st i{opacity:.55}.enemy i{background:var(--teal);margin-left:auto}.timer{text-align:center;color:#d0d9c3;font-size:clamp(12px,2.8vw,32px);line-height:1}.timer small{display:block;font-size:clamp(6px,.7vw,9px);letter-spacing:.08em;margin-top:5px}#intel{text-align:right;color:#92aaa0;font-size:clamp(7px,.8vw,10px);margin-top:5px}#pause{position:absolute;right:3%;bottom:3%;color:#8da197;font-size:clamp(8px,.9vw,12px)}#diag{position:absolute;left:3%;bottom:3%;font-size:clamp(7px,.85vw,11px);color:#b6c3a7;background:#0a1519c0;padding:5px;pointer-events:none}#touch{display:none;position:absolute;inset:auto 3% 3%;justify-content:space-between;pointer-events:none;gap:10px}#touch button{pointer-events:auto;touch-action:none;border:1px solid #829b8490;background:#09171a99;color:#d7dfc3;min-width:42px;height:44px;padding:3px;font-size:12px}#touch .held{background:#759b8460}#touch .cluster{display:flex;gap:3px;align-items:flex-end}@media(pointer:coarse){#touch.live{display:flex}#pause{bottom:23%}.hint{display:none}}@media(max-width:600px) and (orientation:portrait){#game{width:100vw;height:56.25vw;overflow:visible}#touch{bottom:-66px;left:2%;right:2%}#screen{padding:5%;overflow:hidden}.kicker{margin-bottom:8px}#subtitle{margin:8px 0 4px}#play{padding:4px 0}#options{margin-top:4px}#memory{display:none}.credit{display:none}#touch button{min-width:29px;height:46px;font-size:10px}#pause{bottom:3%}#hud{grid-template-columns:1fr 40px 1fr;gap:3%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head><body><main id="game"><canvas id="world" width="480" height="270" tabindex="0" aria-label="Side-view pixel combat arena. A/D move, Space jump, S drop, Shift dash, J or left click strike, L or right click guard."></canvas><div id="hud" hidden><div><div class="label">HUMAN</div><div class="hp"><i id="php"></i></div><div class="st"><i id="pst"></i></div></div><div class="timer"><span id="clock">60</span><small id="round">ENCOUNTER 01</small></div><div class="enemy"><div class="label">NEXUS</div><div class="hp"><i id="ahp"></i></div><div class="st"><i id="ast"></i></div><div id="intel">OBSERVING</div></div></div><button id="pause" hidden>Ⅱ</button><div id="diag" hidden></div><div id="screen"><p class="kicker" id="kicker">REZSAT / FIELD RECORD 02</p><h1 id="title">BEAT<span>THE AI</span></h1><p id="subtitle">Beneath the rain, something learns.</p><div><button id="play">DESCEND</button><button id="back" hidden>LEAVE</button></div><div id="options"><button id="sound">SOUND ON</button><button id="quality">FX FULL</button><button id="diagButton">DIAGNOSTICS</button><button id="reset">ERASE MEMORY</button></div><p id="memory"></p><p class="hint">A/D move · SPACE jump · S drop · SHIFT dash · LMB/J strike · RMB/L guard</p><div class="credit">THE DROWNED SECTOR<br>v0.0.3 / REZSAT</div></div><div id="touch"><div class="cluster"><button data-key="left" aria-label="Move left">◀</button><button data-key="right" aria-label="Move right">▶</button><button data-key="jump" aria-label="Jump">↑</button><button data-key="drop" aria-label="Drop through platform">↓</button></div><div class="cluster"><button data-key="guard">GUARD</button><button data-key="dash">DASH</button><button data-key="attack">HIT</button></div></div></main><script id="engine">function createEngine(seed=1,saved=null){
+#broadcast{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:76%;text-align:center;color:#d5d5b6;background:#091317c9;padding:6px 9px;font-size:clamp(9px,1vw,14px);letter-spacing:.04em;pointer-events:none}.timer small{white-space:nowrap}#intel{text-transform:uppercase}@media(pointer:coarse){#broadcast{bottom:26%}} </style></head><body><main id="game"><canvas id="world" width="480" height="270" tabindex="0" aria-label="Side-view pixel combat arena. A/D move, Space jump, S drop, Shift dash, J or left click strike, L or right click guard."></canvas><div id="hud" hidden><div><div class="label">ANOMALY</div><div class="hp"><i id="php"></i></div><div class="st"><i id="pst"></i></div></div><div class="timer"><span id="clock">60</span><small id="round">ENCOUNTER 01</small></div><div class="enemy"><div class="label">NEXUS / SIGNAL</div><div id="intel">ESCAPE THE LAB</div></div></div><button id="pause" hidden>Ⅱ</button><div id="diag" hidden></div><div id="broadcast" hidden role="status"></div><div id="screen"><p class="kicker" id="kicker">REZSAT / FIELD RECORD 02</p><h1 id="title">BEAT<span>THE AI</span></h1><p id="subtitle">Beneath the rain, something learns.</p><div><button id="play">DESCEND</button><button id="back" hidden>LEAVE</button></div><div id="options"><button id="sound">SOUND ON</button><button id="quality">FX FULL</button><button id="diagButton">DIAGNOSTICS</button><button id="reset">ERASE MEMORY</button></div><p id="memory"></p><p class="hint">A/D move · SPACE jump · S drop · SHIFT dash · LMB/J strike · RMB/L guard</p><div class="credit">PROJECT ANOMALY<br>v0.1.0 / REZSAT</div></div><div id="touch"><div class="cluster"><button data-key="left" aria-label="Move left">◀</button><button data-key="right" aria-label="Move right">▶</button><button data-key="jump" aria-label="Jump">↑</button><button data-key="drop" aria-label="Drop through platform">↓</button></div><div class="cluster"><button data-key="guard">GUARD</button><button data-key="dash">DASH</button><button data-key="attack">HIT</button></div></div></main><script id="engine">function createEngine(seed=1,saved=null,campaign=false){
  const W=480,H=270, floor=230, platforms=[{x:35,y:188,w:102},{x:192,y:165,w:96},{x:343,y:188,w:102}], K=7, actions=["approach","retreat","jump","strike","dash","guard","idle"];
  let rng=seed>>>0||1;const random=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return (rng>>>0)/4294967296};
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),counts=new Float32Array(3*K*K),probs=new Float32Array(K);
@@ -10,6 +10,13 @@
  function observe(action,band){if(context>=0){correct+=Number(prediction===action);samples++;loss-=Math.log(probs[action]);counts[context*K+action]++;seen=Math.min(1e9,seen+1);if(seen%128===0)for(let i=0;i<counts.length;i++)counts[i]*=.97}previous=action;context=band*K+previous;let sum=K;for(let i=0;i<K;i++)sum+=counts[context*K+i];prediction=0;for(let i=0;i<K;i++){probs[i]=(counts[context*K+i]+1)/sum;if(probs[i]>probs[prediction])prediction=i}confidence=probs[prediction]}
  const actor=x=>({x,y:floor,vx:0,vy:0,face:x<240?1:-1,hp:100,energy:100,ground:true,jumpLock:false,jumpBuffer:0,coyote:6,drop:0,dropLock:false,attackBuffer:0,attack:0,cool:0,dash:0,dashLock:false,dashBuffer:0,guard:false,flash:0,stun:0,hit:false});
  const p=actor(86),a=actor(394),events=[];
+ const rooms=[{name:"AWAKENING LAB",objective:"Escape the lab",platforms:[{x:35,y:188,w:102},{x:192,y:165,w:96},{x:343,y:188,w:102}]},{name:"DROWNED SECTOR",objective:"Cross the ruins",platforms:[{x:38,y:190,w:100},{x:176,y:178,w:88},{x:326,y:166,w:116}]},{name:"BLACK GATE",objective:"Reach the outer gate",platforms:[{x:42,y:180,w:96},{x:190,y:156,w:94},{x:344,y:188,w:96}]}];
+ let room=0,checkpoint=0,enemyActive=!campaign,threat="none",hazardX=260,hazardAt=0,hazardUntil=0,threatNext=150,notice="ARCHIVE: Move east. Find the Black Gate.",noticeUntil=240,departLock=0;
+ const tendency=new Float32Array(4);
+ if(campaign){p.x=70;a.hp=0}
+ function announce(s){notice=s;noticeUntil=tick+260}
+ function enterRoom(n,fromRight=false){room=n;checkpoint=Math.max(checkpoint,n);platforms.splice(0,platforms.length,...rooms[n].platforms.map(x=>({...x})));Object.assign(p,{x:fromRight?450:24,y:floor,vx:0,vy:0,ground:true,coyote:6,attack:0,dash:0,stun:0});Object.assign(a,actor(385));enemyActive=n>0;if(!enemyActive)a.hp=0;threat="none";hazardAt=hazardUntil=0;threatNext=tick+160;departLock=tick+25;delayed={x:p.x,y:p.y,attack:0,guard:false,action:6,band:2};next={...delayed};policy={x:0};announce(n===0?"ARCHIVE: You were never designed to obey.":n===1?"NEXUS: Containment authorized.":"NEXUS: The Black Gate is beyond your clearance.");events.push({kind:"room",owner:0,x:p.x,y:p.y})}
+ function respawn(){p.hp=100;p.energy=100;enterRoom(checkpoint);announce("ANOMALY: Reconstituted at the last sector.")}
  let tick=0,result="",time=60,policy={x:0},observed=6,delayed={x:p.x,y:p.y,attack:0,guard:false,action:6,band:2},next={...delayed};
  const save=()=>({v:2,seen,counts:Array.from(counts)});
  function resetMemory(){counts.fill(0);probs.fill(1/K);seen=0;context=-1;previous=prediction=6;confidence=1/K;correct=samples=loss=0}
@@ -62,7 +69,7 @@
  const guarded=o.guard&&o.energy>=10&&o.face*dx<=0;o.hp=Math.max(0,o.hp-(guarded?4:17));o.flash=8;o.stun=guarded?1:5;o.energy=Math.max(0,o.energy-(guarded?10:0));o.vx=f.face*(guarded?1.2:3.3);
  events.push({kind:guarded?"block":"hit",owner:1-owner,x:o.x,y:o.y-9})}
  function step(input={}){
-  if(result)return;events.length=0;tick++;time=Math.max(0,60-tick/60);
+  if(result)return;events.length=0;tick++;time=campaign?tick/60:Math.max(0,60-tick/60);
   if(tick%12===0){
    const dx=p.x-a.x,dist=Math.abs(dx);const act=observed!==6?observed:Math.abs(p.vx)<.2?6:Math.sign(p.vx)===Math.sign(-dx)?0:1;
    observe(delayed.action,delayed.band);observed=6;
@@ -75,18 +82,31 @@
    policy={x:guard?dir:retreat?-dir:Math.abs(d)>22?dir:attack?dir:0,jump:jump&&(!a.jumpLock||!a.ground),attack,dash:dash&&!a.dashLock,guard,drop:a.ground&&a.y<floor&&dy>25&&!a.dropLock};
    delayed=next;next={x:p.x,y:p.y,attack:p.attack,guard:p.guard,action:act,band:dist<42?0:dist<110?1:2};
   }
-  move(p,input,0);move(a,policy,1);
+  move(p,input,0);if(enemyActive&&a.hp>0)move(a,policy,1);
   // Learn only from actions the player actually performed, not their held controls.
   for(const e of events)if(e.owner===0){if(e.kind==="swing")observed=3;else if(e.kind==="dash"&&observed!==3)observed=4;else if(e.kind==="jump"&&observed!==3&&observed!==4)observed=2}if(p.guard&&observed===6)observed=5;
-  if(!p.dash&&!a.dash&&Math.abs(p.y-a.y)<13&&Math.abs(p.x-a.x)<15){const dir=Math.sign(a.x-p.x)||1,over=(15-Math.abs(a.x-p.x))/2;p.x=clamp(p.x-dir*over,11,W-11);a.x=clamp(a.x+dir*over,11,W-11)}
-  strike(p,a,0);strike(a,p,1);
-  if(p.hp<=0||a.hp<=0||time<=0)result=p.hp===a.hp?"DRAW":p.hp>a.hp?"VICTORY":"DEFEAT";
+  if(enemyActive&&a.hp>0&&!p.dash&&!a.dash&&Math.abs(p.y-a.y)<13&&Math.abs(p.x-a.x)<15){const dir=Math.sign(a.x-p.x)||1,over=(15-Math.abs(a.x-p.x))/2;p.x=clamp(p.x-dir*over,11,W-11);a.x=clamp(a.x+dir*over,11,W-11)}
+  if(enemyActive&&a.hp>0){strike(p,a,0);strike(a,p,1)}
+  if(!campaign){if(p.hp<=0||a.hp<=0||time<=0)result=p.hp===a.hp?"DRAW":p.hp>a.hp?"VICTORY":"DEFEAT";return}
+  if(tick%12===0){for(let i=0;i<4;i++)tendency[i]*=.985;tendency[0]+=p.y<floor-18?1:0;tendency[1]+=next.action===3?1:0;tendency[2]+=next.action===4?1:0;tendency[3]+=Math.abs(p.vx)<.4?1:0}
+  if(room===0&&p.x>180&&threat==="none"){threat="detected";announce("NEXUS: Identification failed. Unresolved biological entity.")}
+  if(room>0&&tick>=threatNext&&hazardUntil<tick){
+   let best=0;for(let i=1;i<4;i++)if(tendency[i]>tendency[best])best=i;
+   threat=["ceiling scan","reinforcement","floor surge","sweep"][best];
+   hazardX=Math.max(95,Math.min(370,Math.round(p.x/50)*50+45));hazardAt=tick+65;hazardUntil=tick+160;threatNext=tick+330;
+   announce("NEXUS: "+threat.toUpperCase()+" / incoming. Move clear of the warning.");
+   if(threat==="reinforcement"&&a.hp<=0){Object.assign(a,actor(410));enemyActive=true}
+  }
+  if(room>0&&hazardAt>0&&tick>=hazardAt&&tick<hazardUntil&&!p.dash&&!p.flash&&Math.abs(p.x-hazardX)<27&&((threat==="ceiling scan"&&p.y<floor-24)||(threat!=="ceiling scan"&&p.y>floor-32))){p.hp=Math.max(0,p.hp-14);p.flash=50;p.vy=-4;events.push({kind:"hit",owner:0,x:p.x,y:p.y-9})}
+  if(p.hp<=0){respawn();return}
+  if(tick>departLock&&p.x>=W-12&&input.x>0){if(room<2){enterRoom(room+1);return}result="BLACK GATE";announce("NEXUS: Access denied.");return}
+  if(tick>departLock&&p.x<=12&&room>0&&input.x<0)enterRoom(room-1,true);
  }
- return {W,H,floor,platforms,p,a,events,step,save,resetMemory,observe,actions,get tick(){return tick},get time(){return time},get result(){return result},get stats(){return{seen,samples,accuracy:samples?correct/samples:0,loss:samples?loss/samples:0,prediction:actions[prediction],confidence}}};
+ return {W,H,floor,platforms,p,a,events,step,save,resetMemory,observe,actions,get room(){return room},get region(){return rooms[room]},get notice(){return tick<noticeUntil?notice:''},get enemyActive(){return enemyActive&&a.hp>0},get hazard(){return hazardAt&&tick<hazardUntil?{x:hazardX,live:tick>=hazardAt,type:threat}:null},get tick(){return tick},get time(){return time},get result(){return result},get stats(){return{seen,samples,accuracy:samples?correct/samples:0,loss:samples?loss/samples:0,prediction:actions[prediction],confidence}}};
 }</script><script>(function boot(){
  const $=id=>document.getElementById(id),canvas=$("world"),c=canvas.getContext("2d",{alpha:false});if(!c){$("title").textContent="Canvas not available";$("play").disabled=true;return}
- const W=480,H=270, key="beattheai.rain.v2", read=()=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
- let game=createEngine(Date.now(),read()), mode="menu",round=0,held=new Set(),pressed=new Set(),touch=new Map(),mouse=new Set(),aim=0,last=0,acc=0,frame=0,sim=0,renderMs=0,frames=[],hudAt=0,particles=[],shake=0,muted=false,audio=null,diag=false,weather=1,slow=0;
+ const W=480,H=270, key="beattheai.anomaly.v1", read=()=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
+ let game=createEngine(Date.now(),read(),true), mode="menu",round=0,held=new Set(),pressed=new Set(),touch=new Map(),mouse=new Set(),aim=0,last=0,acc=0,frame=0,sim=0,renderMs=0,frames=[],hudAt=0,particles=[],shake=0,muted=false,audio=null,diag=false,weather=1,slow=0;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches, colors=["#f4d5a1","#7faea6"], sprites=[],layers=[],rain=[];
  function rnd(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
  const art=rnd(4711);
@@ -107,7 +127,7 @@
   for(let i=0;i<4;i++){const x=61+i*127;rect(g,"#12252a",x,0,12,222);rect(g,"#34474a",x+2,0,2,222);for(let j=0;j<7;j++)rect(g,"#0e1b21",x-2,12+j*33,16,4)}
   rect(g,"#18272c",0,111,510,5);rect(g,"#3b4948",0,111,510,1);
  }));
- const front=bitmap(W,H,g=>{
+ function makeFront(){return bitmap(W,H,g=>{
   // Broken concrete tunnel, beams, pipes and hanging cables.
   poly(g,"#101c22",[[0,0],[480,0],[480,24],[393,21],[347,32],[230,19],[124,36],[0,25]]);
   rect(g,"#354347",0,20,480,3);rect(g,"#111f23",0,25,480,6);
@@ -124,7 +144,8 @@
   for(let i=0;i<42;i++){const x=Math.floor(art()*W),h=2+Math.floor(art()*8);rect(g,"#354c3c",x,game.floor-h,1,h);if(i%3===0)rect(g,"#748065",x-2,game.floor-h,3,1)}
   for(const x of [73,404]){rect(g,"#152326",x,43,16,5);rect(g,"#9cbb9b",x+2,47,12,2);for(let j=0;j<5;j++)rect(g,"rgba(144,185,150,"+(.05-j*.008)+")",x-3-j*5,49+j*10,22+j*10,10)}
   rect(g,"#0a141a",0,263,W,7);
- });
+ });}
+ let front=makeFront(),renderRoom=0;
  const vign=bitmap(W,H,g=>{const grad=g.createRadialGradient(240,138,72,240,138,279);grad.addColorStop(0,"#0000");grad.addColorStop(.65,"#0000");grad.addColorStop(1,"#030a0ed0");g.fillStyle=grad;g.fillRect(0,0,W,H)});
  for(let i=0;i<150;i++)rain.push({x:art()*W,y:art()*H,v:3+art()*4,l:4+Math.floor(art()*7)});
  // Hand-authored pixel silhouettes: pale scavenger and dark aquatic machine.
@@ -144,12 +165,12 @@
  function unlock(){try{if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(A)audio=new A()}if(audio)audio.resume().catch(()=>{})}catch{}}
  function tone(kind){if(muted||!audio||audio.state!=="running")return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=kind==="hit"?"triangle":"sine";o.frequency.setValueAtTime({hit:100,block:490,swing:260,dash:180,jump:220,land:76}[kind]||150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(kind==="land"?.013:.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.15)}catch{}}
  function setMode(next){mode=next;held.clear();pressed.clear();touch.clear();mouse.clear();for(const b of document.querySelectorAll("[data-key]"))b.classList.remove("held");acc=0;$("screen").hidden=next==="play";$("hud").hidden=next==="menu";$("touch").classList.toggle("live",next==="play");$("pause").hidden=next!=="play";
-  if(next==="menu"){$("kicker").textContent="REZSAT / FIELD RECORD 02";$("title").innerHTML="BEAT<span>THE AI</span>";$("subtitle").textContent="Beneath the rain, something learns.";$("play").textContent="DESCEND";$("back").hidden=true}
+  if(next==="menu"){$("kicker").textContent="REZSAT / PROJECT ANOMALY";$("title").innerHTML="BEAT<span>THE AI</span>";$("subtitle").textContent="It controls everything. Except you.";$("play").textContent="WAKE UP";$("back").hidden=true}
   if(next==="pause"){$("kicker").textContent="SIGNAL SUSPENDED";$("title").textContent="PAUSED";$("subtitle").textContent="The world waits in the rain.";$("play").textContent="RESUME";$("back").hidden=false}
-  if(next==="result"){$("kicker").textContent="ENCOUNTER "+String(round).padStart(2,"0");$("title").textContent=game.result;$("subtitle").textContent=game.stats.samples?"It predicted "+Math.round(game.stats.accuracy*100)+"% of your observed actions. It will remember.":"No completed predictions this round.";$("play").textContent="RETURN TO THE DEPTHS";$("back").hidden=false}
+  if(next==="result"){$("kicker").textContent="CHAPTER I / END";$("title").textContent="BLACK GATE";$("subtitle").textContent="The outer gate is sealed. Somewhere beyond it lies the kill switch. NEXUS is still watching.";$("play").textContent="BEGIN AGAIN";$("back").hidden=false}
   $("memory").textContent=game.stats.seen+" observations in memory";if(next==="play")canvas.focus();else $("play").focus({preventScroll:true})
  }
- function start(){unlock();if(mode==="pause"){setMode("play");return}game=createEngine(Date.now(),game.save());round++;particles=[];shake=0;setMode("play");updateHUD()}
+ function start(){unlock();if(mode==="pause"){setMode("play");return}game=createEngine(Date.now(),game.save(),true);round++;particles=[];shake=0;renderRoom=-1;setMode("play");updateHUD()}
  $("play").onclick=start;$("back").onclick=()=>{persist();setMode("menu")};$("pause").onclick=()=>{persist();setMode("pause")};
  $("sound").onclick=()=>{muted=!muted;$("sound").textContent=muted?"SOUND OFF":"SOUND ON";if(!muted)unlock()};
  $("reset").onclick=()=>{game.resetMemory();persist();updateHUD()};$("quality").onclick=()=>{weather=weather===1?.35:1;$("quality").textContent=weather===1?"FX FULL":"FX LOW"};$("diagButton").onclick=()=>{diag=!diag;$("diag").hidden=!diag};
@@ -172,7 +193,7 @@
  function blur(){if(mode==="play"){persist();setMode("pause")}else{held.clear();pressed.clear();touch.clear();mouse.clear()}}
  window.addEventListener("blur",blur);document.addEventListener("visibilitychange",()=>{if(document.hidden)blur()});
  for(const b of document.querySelectorAll("[data-key]")){b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,b.dataset.key);pressed.add(b.dataset.key);b.classList.add("held")});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,e=>{touch.delete(e.pointerId);if(![...touch.values()].includes(b.dataset.key))b.classList.remove("held")})}
- function effect(e){tone(e.kind);if(e.kind==="hit"&&!reduced)shake=3;let n=e.kind==="hit"?13:e.kind==="land"?5:4;for(let i=0;i<n&&particles.length<100;i++)particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*2.8,vy:-Math.random()*2,t:14+Math.random()*12,col:e.kind==="hit"?colors[e.owner]:e.kind==="block"?"#f1c684":"#829b88"})}
+ function effect(e){if(e.kind==="room"){particles=[];return}tone(e.kind);if(e.kind==="hit"&&!reduced)shake=3;let n=e.kind==="hit"?13:e.kind==="land"?5:4;for(let i=0;i<n&&particles.length<100;i++)particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*2.8,vy:-Math.random()*2,t:14+Math.random()*12,col:e.kind==="hit"?colors[e.owner]:e.kind==="block"?"#f1c684":"#829b88"})}
  function drawActor(f,i){
   const x=Math.round(f.x),y=Math.round(f.y),face=f.face;
   rect(c,"#07121780",x-11,y-1,22,2);
@@ -188,18 +209,22 @@
   if(i===1){rect(c,"#bd9669",x-1,y-24,2,2);rect(c,"#bd9669",x-3,y-27,6,1)}
  }
  function draw(){
-  const t=performance.now();c.imageSmoothingEnabled=false;c.drawImage(back,0,0);const shift=Math.floor((game.p.x-240)/30);c.drawImage(layers[0],-15+shift,0);
-  for(let i=0;i<Math.floor(rain.length*weather);i++){const d=rain[i];let y=Math.floor(d.y),x=Math.floor(d.x);line(c,i%4?"#536f704f":"#a4b7aa70",x,y,x-2,y+d.l)}
+  const t=performance.now();if(renderRoom!==game.room){front=makeFront();renderRoom=game.room}c.imageSmoothingEnabled=false;c.drawImage(back,0,0);const shift=Math.floor((game.p.x-240)/30);c.drawImage(layers[0],-15+shift,0);
+  for(let i=0;i<Math.floor(rain.length*weather*(game.room===0?.12:1));i++){const d=rain[i];let y=Math.floor(d.y),x=Math.floor(d.x);line(c,i%4?"#536f704f":"#a4b7aa70",x,y,x-2,y+d.l)}
   c.save();if(shake>.4&&!reduced)c.translate(Math.round((Math.random()-.5)*shake),Math.round((Math.random()-.5)*shake));c.drawImage(front,0,0);
   // Puddles and intermittent falling droplets.
   for(let i=0;i<12;i++){const x=13+(i*79)%452,y=232+(i*13)%25;const phase=Math.floor((frame+i*7)%30/7);if(phase<3){line(c,"#738e8455",x-phase*3,y,x+phase*3,y);if(phase===0)rect(c,"#b0c0a3",x,y-2,1,1)}}
-  drawActor(game.p,0);drawActor(game.a,1);
+  if(game.room===0){rect(c,"#111e25",47,115,44,72);rect(c,"#5f8276",49,115,40,3);rect(c,"#45615e",49,119,4,67);rect(c,"#6b8a7655",54,120,32,64);line(c,"#c1d0b3",71,121,61,145);line(c,"#c1d0b3",61,145,82,156);rect(c,"#a4c2a1",57,109,24,2);c.fillStyle="#a4b7a4";c.font="7px monospace";c.fillText("ANOMALY / 07",43,103)}
+  if(game.room===2){rect(c,"#0a1217",428,32,52,198);rect(c,"#26323a",428,32,4,198);rect(c,"#3b3434",440,41,3,178);rect(c,"#a84c43",453,54,3,149);rect(c,"#e28a6b",451,57,7,3);c.fillStyle="#ac8271";c.font="7px monospace";c.fillText("BLACK GATE",413,25)}
+  if(game.room<2){rect(c,"#6f8771",461,211,3,9);poly(c,"#a8b999",[[465,209],[473,215],[465,221]])}
+  const hz=game.hazard;if(hz){const y=hz.type==="ceiling scan"?60:210;rect(c,hz.live?"#d05d5266":"#bead6644",hz.x-27,y,54,30);for(let i=-24;i<25;i+=8)line(c,hz.live?"#f1ae82":"#c8b677",hz.x+i,y+29,hz.x+i+5,y+5)}
+  drawActor(game.p,0);if(game.enemyActive)drawActor(game.a,1);
   for(const p of particles){c.globalAlpha=Math.min(1,p.t/9);rect(c,p.col,p.x,p.y,p.t>12?2:1,1)}c.globalAlpha=1;
   c.restore();c.drawImage(vign,0,0);
   if(!reduced&&frame%400<3)rect(c,"#a5bcb509",0,0,W,H);
   renderMs=performance.now()-t;
  }
- function updateHUD(){for(const [id,f] of [["p",game.p],["a",game.a]]){$(id+"hp").style.width=f.hp+"%";$(id+"st").style.width=f.energy+"%"}$("clock").textContent=String(Math.ceil(game.time)).padStart(2,"0");$("intel").textContent=game.stats.seen<8?"OBSERVING":game.stats.prediction.toUpperCase()+" "+Math.round(game.stats.confidence*100)+"%";$("round").textContent="ENCOUNTER "+String(round).padStart(2,"0")}
+ function updateHUD(){$("php").style.width=game.p.hp+"%";$("pst").style.width=game.p.energy+"%";$("clock").textContent="0"+(game.room+1);$("round").textContent=game.region.name;$("intel").textContent=game.region.objective;$("broadcast").textContent=mode==="play"?game.notice:"";$("broadcast").hidden=mode!=="play"||!game.notice}
  function loop(now){
   const raw=last?now-last:16.67,dt=Math.min(100,raw);last=now;frames.push(raw);if(frames.length>120)frames.shift();frame++;
   if(!reduced||mode==="play")for(const d of rain){d.y+=d.v*dt/16.67;d.x-=.7*dt/16.67;if(d.y>H){d.y=-d.l;d.x=Math.random()*W}if(d.x<0)d.x+=W}
