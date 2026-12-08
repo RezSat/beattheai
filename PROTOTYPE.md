@@ -1,0 +1,5 @@
+# v0.0.1 — First playable
+
+Open `public/index.html` directly in a modern browser or deploy the repository to Vercel (Other, no build, output `public`). No install or network required. WASD/arrows move, J/Space strike, K/Shift dash, L guard, Esc pause. Touch controls appear on coarse-pointer and narrow screens. The winner is determined by health after 45 seconds or knockout. Local model memory survives rematches and, where browser storage works, reloads. Reset clears memory.
+
+This intentionally uses a standalone HTML/CSS/JavaScript prototype instead of the planned TypeScript/Vite pipeline so it can be opened directly and tested before toolchain complexity. Simulation and UI are separately scoped functions. The opponent learns categorical actions from contexts and uses delayed observations; learning quality against frozen baselines, renderer comparison, full browser tests, physical hardware measurements and production polish are still pending. CI checks the engine and compressed document. Vercel is the first requested host; Cloudflare remains the later production option.
